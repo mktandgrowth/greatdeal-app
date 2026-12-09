@@ -1331,6 +1331,25 @@ function ctaInfoM2(p) {
 function ctaInfoDefault(p) {
   return `${ctaInfoM2(p)} m² · ${p.dorms || '—'} dorm · ${p.banos || '—'} baños`;
 }
+// Precio con puntos de miles: "25000" o "25.000" → "25.000"; "8500,5" → "8.501".
+// Si no hay número, devuelve "" (el que llama decide qué mostrar).
+function precioConMiles(v) {
+  const s = String(v == null ? "" : v).trim();
+  if (!s) return "";
+  // "25.000" o "1.250.000" son miles; "8500.5" o "8500,5" son decimales
+  const esMiles = /^\d{1,3}(\.\d{3})+$/.test(s);
+  const n = esMiles ? parseInt(s.replace(/\./g, ""), 10) : Math.round(parseFloat(s.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")));
+  if (!isFinite(n) || n <= 0) return "";
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+// Texto por defecto del recuadro de precio en el cierre del reel.
+// Antes decía "Desde 25000 UF": sin punto de miles y con un "Desde" que
+// corresponde a un proyecto con varias unidades, no a una propiedad única.
+function ctaPrecioDefault(p) {
+  const n = precioConMiles(p.precio_uf);
+  if (!n) return 'Consultar';
+  return `${p.currency || 'UF'} ${n}${p.operacion === 'arriendo' ? ' / mes' : ''}`;
+}
 // Refresco en vivo del cierre, sin re-render (para no perder el foco del input)
 function updPreviewInfo() {
   const el = document.getElementById('cta-preview-info');
@@ -1373,7 +1392,7 @@ function buildAutoCopy(p) {
   if (p.precio_uf) {
     const curr = p.currency || 'UF';
     const suffix = p.operacion === 'arriendo' ? ' / mes' : '';
-    parts.push(`B) ${curr} ${p.precio_uf}${suffix}`);
+    parts.push(`B) ${curr} ${precioConMiles(p.precio_uf) || p.precio_uf}${suffix}`);
   } else {
     parts.push('B) Precio a convenir');
   }
@@ -3068,7 +3087,7 @@ function renderCatastroBlock() {
 function renderStep2() {
   const p = state.property;
   const previewInfo = state.custom_cta_info || ctaInfoDefault(p);
-  const previewPrecio = state.custom_cta_precio || (p.precio_uf ? `Desde ${p.precio_uf} UF` : 'Consultar');
+  const previewPrecio = state.custom_cta_precio || ctaPrecioDefault(p);
 
   // ─── Selector de filtros cinematográficos (desplegable) ───
   const filterChosen = state.cinematic_filters_catalog?.find(f => f.key === state.cinematic_filter);
@@ -3365,7 +3384,7 @@ function renderCierreCustomization() {
           <div class="text-sm font-medium text-slate-900 mb-2">💎 Personalizar cierre (opcional)</div>
           <div class="space-y-2">
             <input type="text" placeholder="Info (default: ${escapeAttr(ctaInfoDefault(p))})" value="${escapeAttr(state.custom_cta_info)}" maxlength="60" oninput="state.custom_cta_info=this.value" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
-            <input type="text" placeholder="Precio (default: ${escapeAttr(p.precio_uf ? `Desde ${p.precio_uf} UF` : 'Consultar')})" value="${escapeAttr(state.custom_cta_precio)}" maxlength="30" oninput="state.custom_cta_precio=this.value" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
+            <input type="text" placeholder="Precio (default: ${escapeAttr(ctaPrecioDefault(p))})" value="${escapeAttr(state.custom_cta_precio)}" maxlength="30" oninput="state.custom_cta_precio=this.value" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
             <input type="text" placeholder="Tagline final" value="${escapeAttr(state.custom_tagline)}" maxlength="40" oninput="state.custom_tagline=this.value" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
           </div>
         </div>
@@ -4092,7 +4111,7 @@ function buildCtaData() {
   const p = state.property;
   return {
     info: (state.custom_cta_info || "").trim() || ctaInfoDefault(p),
-    precio: (state.custom_cta_precio || "").trim() || (p.precio_uf ? `Desde ${p.precio_uf} UF` : 'Consultar'),
+    precio: (state.custom_cta_precio || "").trim() || ctaPrecioDefault(p),
     tagline: (state.custom_tagline || "").trim(),  // vacío = no aparece la línea
   };
 }
