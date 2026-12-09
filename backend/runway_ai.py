@@ -271,7 +271,7 @@ def _get_api_key() -> str:
     api_key = os.environ.get("RUNWAY_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError(
-            "RUNWAY_API_KEY no configurada en el server. Agregala en Render → Environment."
+            "RUNWAY_API_KEY no configurada en el server. Agrégala en Render → Environment."
         )
     return api_key
 

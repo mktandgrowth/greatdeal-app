@@ -86,7 +86,7 @@ def _compose_canvas(src_path: str, out_jpg: str) -> tuple[bool, str]:
     except Exception as e:
         ext = Path(src_path).suffix.lower()
         if ext in (".heic", ".heif") and not HEIF_OK:
-            return False, "No se pueden leer fotos HEIC en el servidor. Convertilas a JPG e intentá de nuevo."
+            return False, "No se pueden leer fotos HEIC en el servidor. Conviértelas a JPG e intenta de nuevo."
         return False, f"No se pudo leer la foto ({Path(src_path).name}): {e}"
 
     w, h = img.size

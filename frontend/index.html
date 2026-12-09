@@ -264,7 +264,7 @@
             <span style="font-size: 20px; line-height: 1;">🎬</span>
             <div>
               <div style="font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px;">Editor de videos</div>
-              <div style="font-size: 11px; color: var(--text-muted);">Armá tu reel con IA y descargalo</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Arma tu reel con IA y descárgalo</div>
             </div>
           </a>
         </div>
@@ -341,7 +341,7 @@
 // Wizard consolidado en 3 pasos:
 // 1) Datos de la propiedad
 // 2) Video — 3 rutas: (A) reel listo, (B) armar con IA (incluye audio+cierre inline), (C) contratar grabación (formulario a Foco)
-// 3) Precio — modal de publicar (asterisco: si no lo tenés, Valentina lo tasa)
+// 3) Precio — modal de publicar (asterisco: si no lo tienes, Valentina lo tasa)
 const STEPS = [
   { id: 1, label: "Datos" },
   { id: 2, label: "Video" },
@@ -351,11 +351,11 @@ const STEPS = [
 const SECTION_ORDER = ["entrada", "dormitorios", "banos", "areas", "exterior", "vista"];
 
 const SECTION_CONFIG = {
-  exterior: { label: "Exterior", icon: "🏡", description: "Una toma del lugar desde afuera. Mostrá la fachada completa con luz natural.", tip: "Celular vertical, distancia que se vea el lugar entero. 3-4 segundos.", minClips: 0, maxClips: 1, defaultDuration: 3.5, speed: 1.0, defaultHeadline: "" },
-  entrada: { label: "Entrada", icon: "🚪", description: "Grabá ~15 segundos caminando hacia y entrando al lugar. Lo aceleramos 3x.", tip: "Caminá firme y lento, celular vertical. Desde afuera hasta el living.", minClips: 0, maxClips: 1, defaultDuration: 15, speed: 3.0, defaultHeadline: "" },
-  dormitorios: { label: "Dormitorios", icon: "🛏️", description: "1 a 5 panorámicas de cada dormitorio. 2.5 segundos cada toma.", tip: "Parate en un extremo y barré con el celular hacia el otro lado, fluído. Camas hechas.", minClips: 0, maxClips: 5, defaultDuration: 2.5, speed: 1.0, defaultHeadline: "Dormitorios" },
+  exterior: { label: "Exterior", icon: "🏡", description: "Una toma del lugar desde afuera. Muestra la fachada completa con luz natural.", tip: "Celular vertical, distancia que se vea el lugar entero. 3-4 segundos.", minClips: 0, maxClips: 1, defaultDuration: 3.5, speed: 1.0, defaultHeadline: "" },
+  entrada: { label: "Entrada", icon: "🚪", description: "Graba ~15 segundos caminando hacia y entrando al lugar. Lo aceleramos 3x.", tip: "Camina firme y lento, celular vertical. Desde afuera hasta el living.", minClips: 0, maxClips: 1, defaultDuration: 15, speed: 3.0, defaultHeadline: "" },
+  dormitorios: { label: "Dormitorios", icon: "🛏️", description: "1 a 5 panorámicas de cada dormitorio. 2.5 segundos cada toma.", tip: "Párate en un extremo y barre con el celular hacia el otro lado, fluído. Camas hechas.", minClips: 0, maxClips: 5, defaultDuration: 2.5, speed: 1.0, defaultHeadline: "Dormitorios" },
   banos: { label: "Baños", icon: "🚿", description: "1 a 5 tomas cortas de baños. 2.5 seg cada una.", tip: "Panorámica o detalle de la grifería. Sin objetos personales.", minClips: 0, maxClips: 5, defaultDuration: 2.5, speed: 1.0, defaultHeadline: "Baños" },
-  areas: { label: "Áreas comunes", icon: "🛋️", description: "1 a 5 tomas de living, cocina, terraza, comedor. 2.5 seg cada una.", tip: "Ángulos amplios. Encendé luces y abrí cortinas para más luminosidad.", minClips: 0, maxClips: 5, defaultDuration: 2.5, speed: 1.0, defaultHeadline: "Áreas comunes" },
+  areas: { label: "Áreas comunes", icon: "🛋️", description: "1 a 5 tomas de living, cocina, terraza, comedor. 2.5 seg cada una.", tip: "Ángulos amplios. Enciende luces y abre cortinas para más luminosidad.", minClips: 0, maxClips: 5, defaultDuration: 2.5, speed: 1.0, defaultHeadline: "Áreas comunes" },
   vista: { label: "Vista", icon: "🌅", description: "Cierre con la vista del lugar. 3 segundos.", tip: "Vista exterior (mar, cordillera, ciudad) desde la mejor ventana o terraza.", minClips: 0, maxClips: 1, defaultDuration: 3, speed: 1.0, defaultHeadline: "" },
 };
 
@@ -382,9 +382,9 @@ async function fetchWithDetail(url, opts) {
     const isOffline = !navigator.onLine;
     const detail = [
       `Error de red: ${msg}`,
-      isOffline ? "📴 Estás sin conexión." : "📡 Verificá tu conexión a internet.",
+      isOffline ? "📴 Estás sin conexión." : "📡 Verifica tu conexión a internet.",
       `URL: ${url}`,
-      `Tip: si estás en red móvil, probá con WiFi. Las redes móviles a veces bloquean uploads grandes.`,
+      `Tip: si estás en red móvil, prueba con WiFi. Las redes móviles a veces bloquean uploads grandes.`,
     ].join("\n");
     const err = new Error(detail);
     err.isNetworkError = true;
@@ -510,7 +510,7 @@ function totalClipsCount() {
 function switchUploadMode(mode) {
   if (mode === state.upload_mode) return;
   if (totalClipsCount() > 0) {
-    if (!confirm(state.upload_mode === "photos" ? "Si cambiás de modo se pierden las fotos cargadas. ¿Seguir?" : "Si cambiás de modo se pierden los videos cargados. ¿Seguir?")) return;
+    if (!confirm(state.upload_mode === "photos" ? "Si cambias de modo se pierden las fotos cargadas. ¿Seguir?" : "Si cambias de modo se pierden los videos cargados. ¿Seguir?")) return;
     state.sections = emptySections();
     state.simple_clips = [];
     state.photo_clips = [];
@@ -698,7 +698,7 @@ function selectRunwayPreset(key) {
 }
 
 async function runwayGenerate() {
-  if (!state.runway_prompt.trim()) { alert("Escribí o elegí un prompt"); return; }
+  if (!state.runway_prompt.trim()) { alert("Escribe o elige un prompt"); return; }
   if (!state.runway_available) {
     alert("Runway no está configurada en el server.");
     return;
@@ -807,7 +807,7 @@ function applyRunwayResult(clipId, file, blobUrl) {
     c._runwayFile = file;
     c.sourceDuration = null;
     setTimeout(initEditorSortable, 50);
-    setTimeout(() => alert("✓ Toma regenerada con IA. Dale 'Re-procesar' arriba para incluirla en el reel."), 100);
+    setTimeout(() => alert("✓ Toma regenerada con IA. Toca 'Re-procesar' arriba para incluirla en el reel."), 100);
   } else if (src.type === "guided") {
     // Reemplazar clip en state.sections[key].clips[index]
     const sec = state.sections[src.sectionKey];
@@ -922,7 +922,7 @@ function renderRunwayModal() {
           <video src="${c.dataUrl}" muted playsinline controls class="w-full rounded-lg bg-black mb-4" style="max-height: 240px;"></video>
 
           <div class="mb-3">
-            <label class="text-xs text-slate-400 block mb-1">Estilos rápidos (podés combinar varios):</label>
+            <label class="text-xs text-slate-400 block mb-1">Estilos rápidos (puedes combinar varios):</label>
             ${multiHint}
             <div class="grid grid-cols-2 gap-2">${presetsHtml || '<div class="text-xs text-slate-500">Sin presets</div>'}</div>
           </div>
@@ -1117,8 +1117,8 @@ function stopRecordingDescription() {
 }
 
 async function generateVoiceWithEleven() {
-  if (!state.voice_script.trim()) { alert("Escribí el guion primero"); return; }
-  if (!state.voice_eleven_key) { alert("Elegí una voz"); return; }
+  if (!state.voice_script.trim()) { alert("Escribe el guion primero"); return; }
+  if (!state.voice_eleven_key) { alert("Elige una voz"); return; }
   state.is_generating_voice = true;
   render();
   try {
@@ -1205,9 +1205,9 @@ function renderStepper() {
     else { next.textContent = "↻ Regenerar con cambios"; next.disabled = false; }
   } else if (state.step === 2) {
     if (state.upload_mode === "ready_reel") {
-      next.textContent = state.job_file_url ? "Ir a mi reel →" : "Subí un video primero";
+      next.textContent = state.job_file_url ? "Ir a mi reel →" : "Sube un video primero";
     } else if (state.upload_mode === "photos" && totalClipsCount() < PHOTO_MIN) {
-      next.textContent = `Subí al menos ${PHOTO_MIN} fotos`;
+      next.textContent = `Sube al menos ${PHOTO_MIN} fotos`;
     } else {
       next.textContent = "Continuar →";
     }
@@ -1247,11 +1247,11 @@ function goNext() {
   // poder avanzar siempre (si no, quien elige "Contratar grabación" y vuelve atrás queda
   // atrapado, y el modo persiste en el borrador guardado).
   if (state.upload_mode === "hire" && state.step === 2) {
-    if (!state.hire_sent) { alert("Completá el formulario de arriba y tocá 'Enviar solicitud de grabación'."); }
+    if (!state.hire_sent) { alert("Completa el formulario de arriba y toca 'Enviar solicitud de grabación'."); }
     return;
   }
-  if (state.step === 2 && state.upload_mode === "photos" && totalClipsCount() < PHOTO_MIN) { alert(`Subí al menos ${PHOTO_MIN} fotos`); return; }
-  if (state.step === 2 && totalClipsCount() === 0 && state.upload_mode !== "ready_reel") { alert("Subí al menos un video"); return; }
+  if (state.step === 2 && state.upload_mode === "photos" && totalClipsCount() < PHOTO_MIN) { alert(`Sube al menos ${PHOTO_MIN} fotos`); return; }
+  if (state.step === 2 && totalClipsCount() === 0 && state.upload_mode !== "ready_reel") { alert("Sube al menos un video"); return; }
   // Modo "ready_reel": desde paso 2 saltamos directo a paso 4 (audio+cierre no aplica),
   // y desde paso 4 abrimos el modal de publicar (nada que procesar/regenerar).
   if (state.upload_mode === "ready_reel") {
@@ -1402,7 +1402,7 @@ function buildAutoCopy(p) {
     parts.push('');
   }
 
-  parts.push('📩 Escribinos por WhatsApp para más info');
+  parts.push('📩 Escríbenos por WhatsApp para más info');
 
   return parts.join('\n');
 }
@@ -1441,13 +1441,13 @@ function openPublishModal() {
   const nameEl = document.getElementById('pf-name');
   if (nameEl) nameEl.value = p.owner_name || savedName;
 
-  // "Usá nuestro tasador": llevar la dirección ya ingresada para que Valentina
+  // "Usa nuestro tasador": llevar la dirección ya ingresada para que Valentina
   // tase de inmediato, sin volver a preguntarla (deep-link a tasar.c2cprops.com)
   // Método de contacto: restaurar el último elegido (default WhatsApp)
   let savedMethod = 'whatsapp';
   try { savedMethod = localStorage.getItem('c2c_contact_method') || 'whatsapp'; } catch (_) {}
   setContactMethod(savedMethod);
-  loadVerifyConfig();  // habilita el bloque "verificá tu contacto" si el backend lo soporta
+  loadVerifyConfig();  // habilita el bloque "verifica tu contacto" si el backend lo soporta
   const emailEl = document.getElementById('pf-email');
   if (emailEl) { try { emailEl.value = localStorage.getItem('c2c_owner_email') || ''; } catch (_) {} }
 
@@ -1543,7 +1543,7 @@ function refreshVerifyUI() {
   const row2 = document.getElementById('pf-verify-row2');
   const status = document.getElementById('pf-verify-status');
   if (getVerifiedToken(channel, dest)) {
-    if (msg) msg.innerHTML = channel === 'email' ? '✅ <b>Mail verificado.</b> Ya podés publicar.' : '✅ <b>Teléfono verificado.</b> Ya podés publicar.';
+    if (msg) msg.innerHTML = channel === 'email' ? '✅ <b>Mail verificado.</b> Ya puedes publicar.' : '✅ <b>Teléfono verificado.</b> Ya puedes publicar.';
     if (btn) btn.style.display = 'none';
     if (row2) row2.style.display = 'none';
     if (status) status.style.display = 'none';
@@ -1568,7 +1568,7 @@ function _verifyStatus(texto, ok) {
 async function sendVerifyCode() {
   const { channel, dest } = verifyDest();
   if (!dest || (channel === 'email' && !dest.includes('@')) || (channel === 'phone' && dest.length < 11)) {
-    _verifyStatus(channel === 'email' ? 'Escribí tu mail primero.' : 'Escribí tu número primero.', false);
+    _verifyStatus(channel === 'email' ? 'Escribe tu mail primero.' : 'Escribe tu número primero.', false);
     (channel === 'email' ? document.getElementById('pf-email') : document.getElementById('pf-wa'))?.focus();
     return;
   }
@@ -1583,7 +1583,7 @@ async function sendVerifyCode() {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.detail || 'No se pudo enviar el código');
     document.getElementById('pf-verify-row2').style.display = 'flex';
-    _verifyStatus(channel === 'email' ? 'Código enviado. Revisá tu bandeja (y spam).' : (j.via === 'sms' ? 'Código enviado por SMS.' : 'Código enviado por WhatsApp.'), true);
+    _verifyStatus(channel === 'email' ? 'Código enviado. Revisa tu bandeja (y spam).' : (j.via === 'sms' ? 'Código enviado por SMS.' : 'Código enviado por WhatsApp.'), true);
     setTimeout(() => document.getElementById('pf-verify-code')?.focus(), 100);
     // Cooldown de 60 s para reenviar
     verifySendCooldown = Date.now() + 60000;
@@ -1603,7 +1603,7 @@ async function sendVerifyCode() {
 async function checkVerifyCode() {
   const { channel, dest } = verifyDest();
   const code = (document.getElementById('pf-verify-code')?.value || '').replace(/\D/g, '');
-  if (code.length < 4) { _verifyStatus('Escribí el código que te llegó.', false); return; }
+  if (code.length < 4) { _verifyStatus('Escribe el código que te llegó.', false); return; }
   const btn = document.getElementById('pf-verify-check');
   if (btn) { btn.disabled = true; btn.textContent = '…'; }
   try {
@@ -1673,8 +1673,8 @@ async function submitPublish() {
       contactVerifyToken = getVerifiedToken(vd.channel, vd.dest);
       if (!contactVerifyToken) {
         alert(vd.channel === 'email'
-          ? "Antes de publicar necesitamos verificar tu mail: pedí el código y confirmalo."
-          : "Antes de publicar necesitamos verificar tu número: pedí el código y confirmalo.");
+          ? "Antes de publicar necesitamos verificar tu mail: pide el código y confírmalo."
+          : "Antes de publicar necesitamos verificar tu número: pide el código y confírmalo.");
         refreshVerifyUI();
         document.getElementById('pf-verify-block')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
@@ -1770,7 +1770,7 @@ async function submitPublish() {
         localStorage.setItem(key, JSON.stringify(list));
       }
     } catch(_) {}
-    // Marcar como "publicando" para evitar el prompt "podés perder cambios"
+    // Marcar como "publicando" para evitar el prompt "puedes perder cambios"
     state.publish_in_progress = true;
     // La propiedad ya quedó publicada: borrar el borrador para que el próximo
     // reel NO arranque con la dirección/precio/descripción de esta propiedad.
@@ -1802,7 +1802,7 @@ async function submitPublish() {
     clearTimeout(timeoutId);
     console.error('[publish] fallo:', e);
     const msg = e.name === 'AbortError'
-      ? 'El backend no respondió en 90 segundos. Puede estar durmiendo (Render se suspende sin uso). Reintentá en 30 seg.'
+      ? 'El backend no respondió en 90 segundos. Puede estar durmiendo (Render se suspende sin uso). Reintenta en 30 seg.'
       : e.message;
     alert("❌ Error al publicar:\n\n" + msg + "\n\n────────────\nSi dice 'Supabase no configurada', falta agregar SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY en Render env vars.");
     if (btn) {
@@ -1856,7 +1856,7 @@ function renderStep1() {
               </span>
             </div>
             <div class="text-xs leading-relaxed" style="${isReady ? 'opacity: 0.75;' : 'color: var(--text-secondary);'}">
-              Subí tu MP4 editado y lo publicamos directo.
+              Sube tu MP4 editado y lo publicamos directo.
             </div>
           </div>
         </div>
@@ -1888,7 +1888,7 @@ function renderStep1() {
           <div class="flex-1 min-w-0">
             <div class="font-bold text-base mb-1">Tengo solo fotos</div>
             <div class="text-xs leading-relaxed" style="${isPhotos ? 'opacity: 0.75;' : 'color: var(--text-secondary);'}">
-              Subí tus fotos y armamos el reel automáticamente.
+              Sube tus fotos y armamos el reel automáticamente.
             </div>
           </div>
         </div>
@@ -1926,20 +1926,20 @@ function renderStep1() {
     content = `
       <div class="text-center py-10" style="color: var(--text-muted);">
         <div class="text-2xl mb-2 opacity-60">↑</div>
-        <p class="text-sm">Elegí una opción arriba para continuar</p>
+        <p class="text-sm">Elige una opción arriba para continuar</p>
       </div>
     `;
   }
 
   const subtitle = isReady
-    ? 'Subí tu video ya editado y lo publicamos en el marketplace'
+    ? 'Sube tu video ya editado y lo publicamos en el marketplace'
     : isGuided
-      ? 'Cargá clips por sección y armamos el reel con IA'
+      ? 'Carga clips por sección y armamos el reel con IA'
       : isHire
-        ? 'Nuestro equipo va a tu propiedad, graba y edita todo por vos'
+        ? 'Nuestro equipo va a tu propiedad, graba y edita todo por ti'
         : isPhotos
-          ? 'Subí tus fotos, ordenalas y las convertimos en un reel con movimiento'
-          : 'Elegí cómo querés cargar los videos de la propiedad';
+          ? 'Sube tus fotos, ordénalas y las convertimos en un reel con movimiento'
+          : 'Elige cómo quieres cargar los videos de la propiedad';
 
   return `
     <div class="fade-in">
@@ -1963,7 +1963,7 @@ function renderHireForm() {
         <div class="text-5xl mb-3">✅</div>
         <h2 class="text-xl font-bold mb-2" style="color: var(--text-primary);">Solicitud enviada</h2>
         <p class="text-sm mb-4" style="color: var(--text-secondary);">Recibimos tu solicitud. Nuestro equipo te contactará por WhatsApp en las próximas horas para coordinar la grabación.</p>
-        <div class="text-xs" style="color: var(--text-muted);">Mientras tanto podés continuar con el paso 3 (precio) — publicaremos apenas tengamos el reel listo.</div>
+        <div class="text-xs" style="color: var(--text-muted);">Mientras tanto puedes continuar con el paso 3 (precio) — publicaremos apenas tengamos el reel listo.</div>
       </div>
     `;
   }
@@ -1976,7 +1976,7 @@ function renderHireForm() {
           <div class="text-3xl">📸</div>
           <div>
             <div class="font-bold text-base" style="color: var(--text-primary);">Servicio de grabación profesional</div>
-            <div class="text-xs mt-1" style="color: var(--text-secondary);">Vamos, grabamos con equipo profesional y editamos el reel por vos. Te contactamos para coordinar el día.</div>
+            <div class="text-xs mt-1" style="color: var(--text-secondary);">Vamos, grabamos con equipo profesional y editamos el reel por ti. Te contactamos para coordinar el día.</div>
           </div>
         </div>
 
@@ -2050,7 +2050,7 @@ async function submitHireRequest() {
   if (!wa)    { state.hire_error = "Falta tu WhatsApp"; render(); return; }
   if (!email) { state.hire_error = "Falta tu email"; render(); return; }
   if (!loc)   { state.hire_error = "Falta la dirección"; render(); return; }
-  if (!when)  { state.hire_error = "Contanos cuándo te gustaría agendar"; render(); return; }
+  if (!when)  { state.hire_error = "Cuéntanos cuándo te gustaría agendar"; render(); return; }
 
   state.hire_sending = true; render();
   try {
@@ -2073,7 +2073,7 @@ async function submitHireRequest() {
     state.hire_sending = false;
     render();
   } catch (e) {
-    state.hire_error = "No pudimos enviar la solicitud. Intentalo de nuevo o escribinos por WhatsApp.";
+    state.hire_error = "No pudimos enviar la solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.";
     state.hire_sending = false;
     render();
   }
@@ -2105,8 +2105,8 @@ function renderPhotoUpload() {
          ondragleave="this.classList.remove('drag')"
          ondrop="event.preventDefault(); this.classList.remove('drag'); handlePhotoUpload(event.dataTransfer.files)">
       <div class="text-4xl mb-2">🖼️</div>
-      <div class="font-medium mb-1" style="color: var(--text-primary);">${n ? 'Agregá más fotos' : 'Subí las fotos de tu propiedad'}</div>
-      <div class="text-xs mb-4" style="color: var(--text-muted);">Entre ${PHOTO_MIN} y ${PHOTO_MAX} fotos en horizontal · JPG, PNG o HEIC · podés elegir varias a la vez</div>
+      <div class="font-medium mb-1" style="color: var(--text-primary);">${n ? 'Agrega más fotos' : 'Sube las fotos de tu propiedad'}</div>
+      <div class="text-xs mb-4" style="color: var(--text-muted);">Entre ${PHOTO_MIN} y ${PHOTO_MAX} fotos en horizontal · JPG, PNG o HEIC · puedes elegir varias a la vez</div>
       <label class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl cursor-pointer font-semibold text-sm" style="background: var(--gold); color: var(--bg-base);">
         📤 Elegir fotos
         <input type="file" accept="image/*,.heic,.heif" multiple class="hidden" onchange="handlePhotoUpload(event.target.files); this.value='';">
@@ -2114,13 +2114,13 @@ function renderPhotoUpload() {
     </div>`;
   const tips = `
     <div class="text-xs mb-4 p-3 rounded-xl" style="background: rgba(201,168,106,0.06); border: 1px solid var(--border-subtle); color: var(--text-secondary);">
-      💡 <b>Orden sugerido:</b> fachada → living → cocina → dormitorios → baños → terraza / vista. Sacá las fotos en horizontal (teléfono acostado), con buena luz y sin logos ni marcas de agua.
+      💡 <b>Orden sugerido:</b> fachada → living → cocina → dormitorios → baños → terraza / vista. Saca las fotos en horizontal (teléfono acostado), con buena luz y sin logos ni marcas de agua.
     </div>`;
   const grid = n ? `
     <div class="rounded-2xl p-4 mb-4" style="background: var(--bg-card); border: 1px solid var(--border-subtle);">
       <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
         <div class="text-sm font-medium" style="color: var(--text-primary);">${n} de ${PHOTO_MAX} fotos · <span style="color: var(--text-muted); font-weight: 400;">~${Math.round(dur * n)} s de reel + cierre</span></div>
-        <div class="text-xs" style="color: var(--text-muted);">Arrastrá o usá ◀ ▶ para ordenar</div>
+        <div class="text-xs" style="color: var(--text-muted);">Arrastra o usa ◀ ▶ para ordenar</div>
       </div>
       <div id="photo-clips-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
         ${photos.map((p, i) => `
@@ -2135,7 +2135,7 @@ function renderPhotoUpload() {
           </div>
         `).join("")}
       </div>
-      ${n < PHOTO_MIN ? `<div class="text-xs mt-3" style="color: var(--gold);">Subí al menos ${PHOTO_MIN} fotos para continuar (faltan ${PHOTO_MIN - n}).</div>` : ''}
+      ${n < PHOTO_MIN ? `<div class="text-xs mt-3" style="color: var(--gold);">Sube al menos ${PHOTO_MIN} fotos para continuar (faltan ${PHOTO_MIN - n}).</div>` : ''}
     </div>` : '';
   return err + dropzone + (n ? '' : tips) + grid + (n ? tips : '');
 }
@@ -2187,7 +2187,7 @@ async function handlePhotoUpload(fileList) {
   state.photo_error = "";
   const isImg = f => (f.type && f.type.startsWith("image/")) || /\.(heic|heif)$/i.test(f.name || "");
   let arr = Array.from(fileList || []).filter(isImg);
-  if (arr.length === 0) { state.photo_error = "No encontramos fotos en lo que elegiste. Probá con archivos JPG, PNG o HEIC."; render(); return; }
+  if (arr.length === 0) { state.photo_error = "No encontramos fotos en lo que elegiste. Prueba con archivos JPG, PNG o HEIC."; render(); return; }
   const tooBig = arr.filter(f => f.size > PHOTO_MAX_MB * 1024 * 1024);
   arr = arr.filter(f => f.size <= PHOTO_MAX_MB * 1024 * 1024);
   const libres = PHOTO_MAX - state.photo_clips.length;
@@ -2211,8 +2211,8 @@ async function handlePhotoUpload(fileList) {
   }
   if (verticales) {
     avisos.unshift(verticales === 1
-      ? "1 foto está en vertical y no se agregó. Girá el teléfono y sacala en horizontal."
-      : `${verticales} fotos están en vertical y no se agregaron. Girá el teléfono y sacalas en horizontal.`);
+      ? "1 foto está en vertical y no se agregó. Gira el teléfono y sácala en horizontal."
+      : `${verticales} fotos están en vertical y no se agregaron. Gira el teléfono y sácalas en horizontal.`);
     state.photo_error = avisos.join(" ");
   }
   render();
@@ -2264,7 +2264,7 @@ async function moderatePhotosIfNeeded() {
     if (r.ok) {
       const mod = await r.json();
       if (mod && mod.safe === false) {
-        state.photo_error = "Alguna de las fotos no se puede publicar en C2C" + (mod.reason ? ` (${mod.reason})` : "") + ". Revisalas y cambiá las que correspondan.";
+        state.photo_error = "Alguna de las fotos no se puede publicar en C2C" + (mod.reason ? ` (${mod.reason})` : "") + ". Revísalas y cambia las que correspondan.";
         return false;
       }
     }
@@ -2284,7 +2284,7 @@ function renderReadyReelUpload() {
       <div class="rounded-2xl p-6 text-center" style="background: rgba(110,196,138,0.08); border: 1px solid #6ec48a;">
         <div class="text-4xl mb-2">✅</div>
         <div class="font-semibold text-slate-900 mb-1">Reel subido y aprobado</div>
-        <div class="text-sm text-slate-600 mb-4">Ya podés continuar al paso final para publicarlo.</div>
+        <div class="text-sm text-slate-600 mb-4">Ya puedes continuar al paso final para publicarlo.</div>
         <video src="${state.job_download}" controls class="w-full rounded-xl mb-4" style="max-height:60vh; background:black;"></video>
         <button onclick="state.job_file_url=null; state.job_download=null; state.has_been_processed=false; render();" class="text-xs text-slate-500 underline">Cambiar por otro video</button>
       </div>
@@ -2295,7 +2295,7 @@ function renderReadyReelUpload() {
     <div class="rounded-2xl p-6 mb-4" style="background: var(--bg-card); border: 1px solid var(--border-subtle);">
       <div class="text-center">
         <div class="text-5xl mb-3">📤</div>
-        <div class="font-semibold text-slate-900 mb-1">Subí tu reel editado</div>
+        <div class="font-semibold text-slate-900 mb-1">Sube tu reel editado</div>
         <div class="text-sm text-slate-500 mb-5">MP4/MOV, máx 300 MB · máx 60 seg recomendado</div>
 
         ${uploading ? `
@@ -2310,7 +2310,7 @@ function renderReadyReelUpload() {
             <input type="file" class="hidden"
               onchange="handleReadyReelUpload(event.target.files[0])">
           </label>
-          <div class="text-xs mt-2" style="color: var(--text-muted);">Elegilo desde el teléfono o desde Google Drive, Dropbox, OneDrive, etc.</div>
+          <div class="text-xs mt-2" style="color: var(--text-muted);">Elígelo desde el teléfono o desde Google Drive, Dropbox, OneDrive, etc.</div>
         `}
 
         ${error ? `
@@ -2396,7 +2396,7 @@ async function subirEnTrozos(file, onPct) {
     try {
       buf = await file.slice(i * CH, Math.min(file.size, (i + 1) * CH)).arrayBuffer();
     } catch (e) {
-      throw new Error('no pude leer el archivo — si está en Drive puede haber cambiado; volvé a elegirlo (o bajalo al teléfono primero)');
+      throw new Error('no pude leer el archivo — si está en Drive puede haber cambiado; vuelve a elegirlo (o bájalo al teléfono primero)');
     }
     const fd = new FormData();
     fd.append('upload_id', id);
@@ -2435,12 +2435,12 @@ async function handleReadyReelUpload(file) {
   const _ext = (file.name || '').split('.').pop().toLowerCase();
   const _esVideo = (file.type || '').startsWith('video/') || ['mp4', 'mov', 'm4v', 'webm'].includes(_ext);
   if (!_esVideo) {
-    state.ready_reel_error = `"${file.name}" no parece un video. Elegí un archivo MP4, MOV o WEBM.`;
+    state.ready_reel_error = `"${file.name}" no parece un video. Elige un archivo MP4, MOV o WEBM.`;
     render();
     return;
   }
   if (!file.size) {
-    state.ready_reel_error = `"${file.name}" llegó vacío desde el selector. Si está en Google Drive, abrí la app de Drive, tocá "Descargar" (o "Disponible sin conexión") y volvé a elegirlo.`;
+    state.ready_reel_error = `"${file.name}" llegó vacío desde el selector. Si está en Google Drive, abre la app de Drive, toca "Descargar" (o "Disponible sin conexión") y vuelve a elegirlo.`;
     render();
     return;
   }
@@ -2459,7 +2459,7 @@ async function handleReadyReelUpload(file) {
     // 0) Despertar el backend (Render free se duerme; evita "Failed to fetch")
     const despierto = await despertarBackend();
     if (!despierto) {
-      throw new Error('No pude conectar con el servidor. Revisá tu conexión a internet e intentá de nuevo en un minuto.');
+      throw new Error('No pude conectar con el servidor. Revisa tu conexión a internet e intenta de nuevo en un minuto.');
     }
 
     // 1) Extraer 3 frames del video con canvas
@@ -2484,7 +2484,7 @@ async function handleReadyReelUpload(file) {
     }
     if (mod.safe === false) {
       state.ready_reel_uploading = false;
-      state.ready_reel_error = `Rechazado: ${mod.reason || 'contenido no apto para el marketplace'}. Probá con otro video.`;
+      state.ready_reel_error = `Rechazado: ${mod.reason || 'contenido no apto para el marketplace'}. Prueba con otro video.`;
       render();
       return;
     }
@@ -2524,7 +2524,7 @@ async function handleReadyReelUpload(file) {
     state.ready_reel_uploading = false;
     const esRed = e && (e.name === 'TypeError' || /failed to fetch|networkerror|load failed|se cortó|colgada/i.test(e.message || ''));
     state.ready_reel_error = esRed
-      ? `Falló ${etapa}: ${e.message && !/failed to fetch/i.test(e.message) ? e.message : 'se cortó la conexión'}. Tocá "Seleccionar video" e intentá de nuevo (si estás con datos móviles, mejor con WiFi).`
+      ? `Falló ${etapa}: ${e.message && !/failed to fetch/i.test(e.message) ? e.message : 'se cortó la conexión'}. Toca "Seleccionar video" e intenta de nuevo (si estás con datos móviles, mejor con WiFi).`
       : `Error (${etapa}): ${e.message}`;
     render();
   }
@@ -2581,8 +2581,8 @@ function renderSimpleUpload() {
          ondragleave="this.classList.remove('drag')"
          ondrop="event.preventDefault(); this.classList.remove('drag'); handleSimpleUpload(event.dataTransfer.files)">
       <div class="text-4xl mb-2">🎬</div>
-      <div class="font-medium text-slate-900 mb-1">Arrastrá tus videos o tocá abajo</div>
-      <div class="text-sm text-slate-500 mb-4">Podés subir varios a la vez</div>
+      <div class="font-medium text-slate-900 mb-1">Arrastra tus videos o toca abajo</div>
+      <div class="text-sm text-slate-500 mb-4">Puedes subir varios a la vez</div>
       <div class="flex flex-wrap justify-center gap-2">
         <label class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-lg cursor-pointer hover:bg-slate-800 font-medium">
           📤 Subir videos
@@ -2599,7 +2599,7 @@ function renderSimpleUpload() {
     <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-4">
       <div class="flex items-center justify-between mb-3">
         <div class="text-sm font-medium text-slate-900">${total} video${total !== 1 ? 's' : ''} · <span class="text-slate-500 font-normal">~${Math.round(totalDur)}s de reel + cierre</span></div>
-        <div class="text-xs text-slate-400">Arrastrá para reordenar</div>
+        <div class="text-xs text-slate-400">Arrastra para reordenar</div>
       </div>
       <div id="simple-clips-grid" class="space-y-2">
         ${state.simple_clips.map((c, i) => `
@@ -2611,7 +2611,7 @@ function renderSimpleUpload() {
               ${c._runwayDone ? '<div class="absolute -bottom-1 -left-1 bg-purple-600 text-white text-[9px] px-1 py-0.5 rounded">✨ IA</div>' : ''}
             </div>
             <div class="flex-1 space-y-1">
-              <input type="text" placeholder="Escribí un título o dejalo vacío" value="${escapeAttr(c.headline || '')}" maxlength="40"
+              <input type="text" placeholder="Escribe un título o déjalo vacío" value="${escapeAttr(c.headline || '')}" maxlength="40"
                      oninput="(state.simple_clips.find(x=>x.id==='${c.id}')||{}).headline=this.value"
                      class="w-full px-2 py-1 border border-slate-200 rounded text-xs">
               <button onclick="suggestTitleForSimpleClip('${c.id}')" ${c._analyzing ? 'disabled' : ''}
@@ -2862,7 +2862,7 @@ function initSimpleSortable() {
 function renderGuidedSections() {
   return `
     <div class="space-y-3">${SECTION_ORDER.map(k => renderSectionCard(k)).join("")}</div>
-    <div class="mt-5 text-center text-xs text-slate-500">Tip: no es obligatorio llenar todas. Con al menos una toma ya podés generar el reel.</div>
+    <div class="mt-5 text-center text-xs text-slate-500">Tip: no es obligatorio llenar todas. Con al menos una toma ya puedes generar el reel.</div>
   `;
 }
 
@@ -2884,7 +2884,7 @@ function renderSectionCard(key) {
             ${c._runwayDone ? '<div class="absolute -bottom-1 -left-1 bg-purple-600 text-white text-[9px] px-1 py-0.5 rounded">✨ IA</div>' : ''}
           </div>
           <div class="flex-1 space-y-1">
-            <input type="text" placeholder="Escribí un título o dejalo vacío" value="${escapeAttr(c.headline || '')}" maxlength="40"
+            <input type="text" placeholder="Escribe un título o déjalo vacío" value="${escapeAttr(c.headline || '')}" maxlength="40"
                    oninput="state.sections['${key}'].clips[${i}].headline=this.value"
                    class="w-full px-2 py-1 border border-slate-200 rounded text-xs">
             <input type="text" placeholder="Subtítulo (opcional)" value="${escapeAttr(c.subline || '')}" maxlength="50"
@@ -2994,16 +2994,16 @@ const CATASTRO_API = "https://tasar.c2cprops.com/api/predio";
 function rolCortoCat(r) { const p = String(r || "").split("-"); return p.length >= 3 ? p.slice(1).join("-") : (r || ""); }
 async function buscarCatastro() {
   const p = state.property;
-  if (!p.direccion || !p.comuna) { state.cat = { status: "error", msg: "Escribí la dirección y la comuna primero." }; render(); return; }
+  if (!p.direccion || !p.comuna) { state.cat = { status: "error", msg: "Escribe la dirección y la comuna primero." }; render(); return; }
   state.cat = { status: "loading" }; render();
   try {
     const r = await fetch(CATASTRO_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ direccion: p.direccion, comuna: p.comuna, depto: p.depto || "" }) });
     const j = await r.json();
     const cands = j.candidatos || [];
-    if (!cands.length) state.cat = { status: "error", msg: j.mensaje || "No encontré la propiedad en el catastro. Podés cargar los datos a mano." };
+    if (!cands.length) state.cat = { status: "error", msg: j.mensaje || "No encontré la propiedad en el catastro. Puedes cargar los datos a mano." };
     else if (cands.length === 1) state.cat = { status: "ficha", ficha: cands[0] };
     else state.cat = { status: "candidatos", candidatos: cands.slice(0, 8) };
-  } catch (e) { state.cat = { status: "error", msg: "No pude conectar con el catastro. Cargá los datos a mano." }; }
+  } catch (e) { state.cat = { status: "error", msg: "No pude conectar con el catastro. Carga los datos a mano." }; }
   render();
 }
 function elegirCandidatoCat(i) { const c = ((state.cat && state.cat.candidatos) || [])[i]; if (c) state.cat = { status: "ficha", ficha: c }; render(); }
@@ -3028,12 +3028,12 @@ function renderCatastroBlock() {
   if (c && c.status === "error") panel = `<div class="text-xs text-red-600 mt-2">${escapeHtml(c.msg)}</div>`;
   if (c && c.status === "candidatos") panel = `
     <div class="mt-2 space-y-1">
-      <div class="text-xs text-slate-600 font-medium">Encontré ${c.candidatos.length} unidades — elegí la tuya:</div>
+      <div class="text-xs text-slate-600 font-medium">Encontré ${c.candidatos.length} unidades — elige la tuya:</div>
       ${c.candidatos.map((x, i) => `<button onclick="elegirCandidatoCat(${i})" class="w-full text-left px-3 py-2 border border-slate-200 rounded-lg text-xs hover:border-amber-400 hover:bg-amber-50">${escapeHtml(x.direccion || "")} · ${x.m2_construido || "?"} m² · ROL ${escapeHtml(rolCortoCat(x.rol))}</button>`).join("")}
     </div>`;
   if (c && c.status === "ficha") { const fch = c.ficha; panel = `
     <div class="mt-2 border border-emerald-200 bg-emerald-50 rounded-xl p-3">
-      <div class="text-xs font-semibold text-emerald-900 mb-1">📋 Datos del catastro (SII) — confirmá que es tu propiedad:</div>
+      <div class="text-xs font-semibold text-emerald-900 mb-1">📋 Datos del catastro (SII) — confirma que es tu propiedad:</div>
       <div class="text-xs text-slate-700 leading-relaxed">
         <strong>${escapeHtml(fch.direccion || "")}</strong><br>
         ROL ${escapeHtml(rolCortoCat(fch.rol))} · ${fch.m2_construido ? fch.m2_construido + " m² construidos" : ""}${fch.m2_terreno ? " · " + fch.m2_terreno + " m² terreno" : ""}${fch.ano_construccion ? " · año " + fch.ano_construccion : ""}${fch.avaluo_total_clp ? "<br>Avalúo fiscal $" + Number(fch.avaluo_total_clp).toLocaleString("es-CL") : ""}
@@ -3096,7 +3096,7 @@ function renderStep2() {
         <span class="chev text-slate-400">▾</span>
       </summary>
       <div class="border-t border-slate-200 p-4">
-        <div class="text-xs text-slate-500 mb-3">Aplicá un estilo profesional a TODAS las tomas. Gratis, instantáneo.</div>
+        <div class="text-xs text-slate-500 mb-3">Aplica un estilo profesional a TODAS las tomas. Gratis, instantáneo.</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button onclick="state.cinematic_filter = ''; render()"
                   class="text-left p-3 rounded-xl transition-all border ${naturalActive ? 'border-amber-400 bg-amber-50' : 'border-slate-200 hover:border-slate-300'}">
@@ -3118,7 +3118,7 @@ function renderStep2() {
 
         <!-- Operación (venta / arriendo) — mío -->
         <div>
-          <label class="text-xs uppercase tracking-wider text-slate-500 block mb-2 font-semibold">¿Qué querés hacer?</label>
+          <label class="text-xs uppercase tracking-wider text-slate-500 block mb-2 font-semibold">¿Qué quieres hacer?</label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" onclick="state.property.operacion='venta'; render()"
               style="padding:12px; border-radius:10px; font-size:14px; font-weight:500; border:1.5px solid ${p.operacion==='venta'?'var(--gold)':'var(--border-subtle)'}; background:${p.operacion==='venta'?'var(--gold)':'transparent'}; color:${p.operacion==='venta'?'var(--bg-base)':'var(--text-primary)'}; cursor:pointer;">
@@ -3328,7 +3328,7 @@ function renderStep2() {
           </div>
         </div>
 
-        <!-- Precio: se pregunta al final (modal publicar) — si no lo tenés, Valentina te ayuda a tasar -->
+        <!-- Precio: se pregunta al final (modal publicar) — si no lo tienes, Valentina te ayuda a tasar -->
 
       </div>
 
@@ -3339,7 +3339,7 @@ function renderStep2() {
         ${state.custom_tagline ? `<div class="text-slate-400 text-xs">${escapeHtml(state.custom_tagline)}</div>` : ''}
         <div class="text-slate-500 text-[10px] mt-3">↑ Cierre del reel (preview)</div>
       </div>
-      <div class="text-xs text-slate-500 text-center">Continuá al paso de videos →</div>
+      <div class="text-xs text-slate-500 text-center">Continúa al paso de videos →</div>
     </div>
   `;
 }
@@ -3434,7 +3434,7 @@ function renderStep3() {
             <span class="text-xl">📤</span>
             <div>
               <div class="font-medium text-slate-900 text-sm">Tu música</div>
-              <div class="text-xs text-slate-600">Subí cualquier MP3 / WAV / M4A</div>
+              <div class="text-xs text-slate-600">Sube cualquier MP3 / WAV / M4A</div>
             </div>
           </div>
           ${state.music_file
@@ -3450,8 +3450,8 @@ function renderStep3() {
       </div>
 
       ${!state.music_file ? `
-        <div class="flex items-center text-xs text-slate-400 my-3"><div class="flex-1 h-px bg-slate-200"></div><span class="px-3">o usá un preset gratis</span><div class="flex-1 h-px bg-slate-200"></div></div>
-        <label class="text-xs text-slate-500 block mb-2">Presets (tocá ▶ para escuchar):</label>
+        <div class="flex items-center text-xs text-slate-400 my-3"><div class="flex-1 h-px bg-slate-200"></div><span class="px-3">o usa un preset gratis</span><div class="flex-1 h-px bg-slate-200"></div></div>
+        <label class="text-xs text-slate-500 block mb-2">Presets (toca ▶ para escuchar):</label>
         <div class="space-y-1.5 max-h-72 overflow-y-auto">
           ${presetCards || '<div class="text-xs text-slate-500">Cargando presets…</div>'}
         </div>` : ''}
@@ -3464,7 +3464,7 @@ function renderStep3() {
   } else if (state.voice_method === "upload") {
     voiceContent = `${state.voice_audio_file ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3"><div class="flex items-center justify-between mb-2"><span class="text-sm text-emerald-700">📎 ${escapeHtml(state.voice_audio_file.name)}</span><button onclick="clearVoice()" class="text-sm text-red-500">Quitar</button></div><audio src="${state.voice_audio_url || ''}" controls class="w-full"></audio></div>` : ''}<label class="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white text-sm rounded-lg cursor-pointer hover:bg-slate-800">📤 ${state.voice_audio_file ? "Cambiar archivo" : "Subir audio (MP3 / WAV)"}<input type="file" accept="audio/*" class="hidden" onchange="handleVoiceUpload(event.target.files[0])"></label>`;
   } else if (state.voice_method === "record") {
-    voiceContent = `${state.voice_audio_file && state.voice_audio_url ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3"><div class="flex items-center justify-between mb-2"><span class="text-sm text-emerald-700">🎤 Grabación lista</span><button onclick="clearVoice()" class="text-sm text-red-500">Quitar</button></div><audio src="${state.voice_audio_url}" controls class="w-full"></audio></div>` : ''}${state.is_recording ? `<div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 text-center mb-3"><div class="flex items-center justify-center gap-2 mb-2"><div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div><span class="text-red-700 font-bold">Grabando…</span></div><button onclick="stopRecording()" class="px-6 py-2 bg-red-600 text-white rounded-lg font-medium">⏹ Detener grabación</button></div>` : `<button onclick="startRecording()" class="w-full px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800">${state.voice_audio_file ? '🎤 Volver a grabar' : '🎤 Empezar a grabar'}</button>`}<p class="text-xs text-slate-500 mt-3">💡 En móvil te pide permiso para usar el micrófono. Hablá cerca y leé tu guion completo.</p>`;
+    voiceContent = `${state.voice_audio_file && state.voice_audio_url ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3"><div class="flex items-center justify-between mb-2"><span class="text-sm text-emerald-700">🎤 Grabación lista</span><button onclick="clearVoice()" class="text-sm text-red-500">Quitar</button></div><audio src="${state.voice_audio_url}" controls class="w-full"></audio></div>` : ''}${state.is_recording ? `<div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 text-center mb-3"><div class="flex items-center justify-center gap-2 mb-2"><div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div><span class="text-red-700 font-bold">Grabando…</span></div><button onclick="stopRecording()" class="px-6 py-2 bg-red-600 text-white rounded-lg font-medium">⏹ Detener grabación</button></div>` : `<button onclick="startRecording()" class="w-full px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800">${state.voice_audio_file ? '🎤 Volver a grabar' : '🎤 Empezar a grabar'}</button>`}<p class="text-xs text-slate-500 mt-3">💡 En móvil te pide permiso para usar el micrófono. Habla cerca y lee tu guion completo.</p>`;
   } else if (state.voice_method === "eleven") {
     const voiceOptions = state.eleven_voices.map(v => { const key = v.key || v.id || ""; const label = v.label || v.name || key; return `<option value="${key}" ${state.voice_eleven_key === key ? 'selected' : ''}>${escapeHtml(label)}</option>`; }).join("");
     voiceContent = `<div class="space-y-3">
@@ -3527,7 +3527,7 @@ function renderStep3() {
 
       ${renderCierreCustomization()}
 
-      <div class="text-xs text-slate-500 text-center mt-4">Cuando estés lista, continuá → "Generar mi reel"</div>
+      <div class="text-xs text-slate-500 text-center mt-4">Cuando estés lista, continúa → "Generar mi reel"</div>
     </div>`;
 }
 
@@ -3595,10 +3595,10 @@ function renderTranscriptEditor() {
   return `
     <div class="rounded-2xl p-4 mt-4" style="background: linear-gradient(135deg, var(--bg-card) 0%, rgba(201,168,106,0.05) 100%); border: 1px solid var(--gold-border);">
       <div class="flex items-center justify-between mb-2">
-        <div class="text-xs uppercase tracking-wider gold-accent font-semibold">📝 Revisá el texto que va a aparecer</div>
+        <div class="text-xs uppercase tracking-wider gold-accent font-semibold">📝 Revisa el texto que va a aparecer</div>
         <button onclick="autoTranscribeVoiceAudio()" class="text-[10px] underline" style="color: var(--text-muted);">↻ Re-transcribir</button>
       </div>
-      <div class="text-[11px] mb-2" style="color: var(--text-muted);">Corregí mayúsculas, comas, puntos y palabras mal transcritas antes de generar el reel. Lo que escribas acá es lo que aparecerá como subtítulos.</div>
+      <div class="text-[11px] mb-2" style="color: var(--text-muted);">Corrige mayúsculas, comas, puntos y palabras mal transcritas antes de generar el reel. Lo que escribas acá es lo que aparecerá como subtítulos.</div>
       <textarea
         oninput="updateVoiceTranscript(this.value)"
         class="w-full px-3 py-2 text-sm rounded-lg"
@@ -3610,7 +3610,7 @@ function renderTranscriptEditor() {
           <span>✏️</span><span>Texto editado · los subtítulos del video usarán esta versión</span>
         </div>
       ` : `
-        <div class="text-[10px] mt-2" style="color: var(--text-muted);">Generado con Whisper · Editá si hay errores</div>
+        <div class="text-[10px] mt-2" style="color: var(--text-muted);">Generado con Whisper · Edita si hay errores</div>
       `}
     </div>
   `;
@@ -3658,7 +3658,7 @@ function renderVoicePostProduction() {
 
   let methodContent = "";
   if (state.voice_method === "none") {
-    methodContent = `<div class="text-sm text-slate-500 italic text-center py-4">Elegí cómo querés agregar la voz arriba.</div>`;
+    methodContent = `<div class="text-sm text-slate-500 italic text-center py-4">Elige cómo quieres agregar la voz arriba.</div>`;
   } else if (state.voice_method === "upload") {
     methodContent = `
       ${state.voice_audio_file ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3"><div class="flex items-center justify-between mb-2"><span class="text-sm text-emerald-700">📎 ${escapeHtml(state.voice_audio_file.name)}</span><button onclick="clearVoice()" class="text-sm text-red-500">Quitar</button></div><audio src="${state.voice_audio_url || ''}" controls class="w-full"></audio></div>` : ''}
@@ -3668,7 +3668,7 @@ function renderVoicePostProduction() {
     methodContent = `
       ${state.voice_audio_file && state.voice_audio_url ? `<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3"><div class="flex items-center justify-between mb-2"><span class="text-sm text-emerald-700">🎤 Grabación lista</span><button onclick="clearVoice()" class="text-sm text-red-500">Quitar</button></div><audio src="${state.voice_audio_url}" controls class="w-full"></audio></div>` : ''}
       ${state.is_recording ? `<div class="bg-red-50 border-2 border-red-300 rounded-lg p-4 text-center mb-3"><div class="flex items-center justify-center gap-2 mb-2"><div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div><span class="text-red-700 font-bold">Grabando…</span></div><button onclick="stopRecording()" class="px-6 py-2 bg-red-600 text-white rounded-lg font-medium">⏹ Detener grabación</button></div>` : `<button onclick="startRecording()" class="w-full px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800">${state.voice_audio_file ? '🎤 Volver a grabar' : '🎤 Empezar a grabar'}</button>`}
-      <p class="text-xs text-slate-500 mt-3">💡 Leé tu guion completo. La voz idealmente debería durar ~${realDur.toFixed(0)}s.</p>
+      <p class="text-xs text-slate-500 mt-3">💡 Lee tu guion completo. La voz idealmente debería durar ~${realDur.toFixed(0)}s.</p>
     `;
   } else if (state.voice_method === "eleven") {
     const voiceOptions = state.eleven_voices.map(v => {
@@ -3695,7 +3695,7 @@ function renderVoicePostProduction() {
         <span class="text-2xl">🎙️</span>
         <h2 class="font-bold text-slate-900 text-lg">Agregar voz al reel</h2>
       </div>
-      <p class="text-xs text-slate-600 mb-4">Ahora que sabemos la duración exacta del reel (${realDur.toFixed(1)}s), te calculamos cuántos caracteres exactos tenés que escribir.</p>
+      <p class="text-xs text-slate-600 mb-4">Ahora que sabemos la duración exacta del reel (${realDur.toFixed(1)}s), te calculamos cuántos caracteres exactos tienes que escribir.</p>
 
       <div class="bg-white rounded-xl p-3 mb-3 text-xs">
         <div class="flex justify-between mb-1">
@@ -3708,7 +3708,7 @@ function renderVoicePostProduction() {
         </div>
       </div>
 
-      <label class="text-xs text-slate-700 font-medium block mb-1">Escribí lo que vas a decir / leer:</label>
+      <label class="text-xs text-slate-700 font-medium block mb-1">Escribe lo que vas a decir / leer:</label>
       <textarea rows="4" maxlength="1000"
                 oninput="state.voice_script=this.value; updateCharCounter()"
                 placeholder="Ej: Esta hermosa casa en Las Condes te ofrece 180 metros cuadrados de luminosidad y diseño..."
@@ -3733,7 +3733,7 @@ function renderVoicePostProduction() {
       <button onclick="applyVoiceToReel()" ${(!state.voice_audio_file || state.voice_method === 'none') ? 'disabled' : ''} class="w-full px-6 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed">
         ✨ Aplicar voz al reel y re-procesar
       </button>
-      ${(!state.voice_audio_file || state.voice_method === 'none') ? '<div class="text-[10px] text-slate-500 text-center mt-2">Primero cargá una voz (subir / grabar / generar IA)</div>' : ''}
+      ${(!state.voice_audio_file || state.voice_method === 'none') ? '<div class="text-[10px] text-slate-500 text-center mt-2">Primero carga una voz (subir / grabar / generar IA)</div>' : ''}
     </div>
   `;
 }
@@ -3756,7 +3756,7 @@ function updateCharCounter() {
 }
 
 async function applyVoiceToReel() {
-  if (!state.voice_audio_file) { alert("Cargá una voz primero"); return; }
+  if (!state.voice_audio_file) { alert("Carga una voz primero"); return; }
   if (!state.job_id) { alert("No hay reel para aplicarle voz"); return; }
   if (!confirm("¿Aplicar la voz al reel y re-procesar? Toma 1-2 minutos.")) return;
 
@@ -3929,7 +3929,7 @@ function renderStep4() {
         ${state.has_navigated_back_after_process ? `
           <div class="rounded-2xl p-4 mb-3" style="background: linear-gradient(135deg, var(--bg-card) 0%, rgba(201,168,106,0.10) 100%); border: 1px solid var(--gold-border);">
             <div class="text-xs uppercase tracking-wider gold-accent font-semibold mb-1">⚠️ Volviste de editar pasos anteriores</div>
-            <div class="text-[12px] mb-3" style="color: var(--text-secondary);">¿Querés generar un reel nuevo con los cambios o mantener este reel tal cual está?</div>
+            <div class="text-[12px] mb-3" style="color: var(--text-secondary);">¿Quieres generar un reel nuevo con los cambios o mantener este reel tal cual está?</div>
             <div class="grid grid-cols-1 gap-2">
               <button onclick="state.has_navigated_back_after_process=false; reprocessFromCurrent();" class="px-4 py-2.5 rounded-xl font-bold text-sm" style="background: var(--gold); color: var(--bg-base); box-shadow: 0 4px 20px rgba(201,168,106,0.25);">
                 ↻ Regenerar reel con cambios
@@ -3947,7 +3947,7 @@ function renderStep4() {
         </div>
         ${isPreviewing ? `
           <div class="text-center text-[11px] mb-3" style="color: var(--gold);">
-            👁️ Previsualizando "${escapeHtml(quickEffects.concat(cineLooks).find(f => f.key === filter)?.label || filter)}" — Para aplicarlo definitivo tocá "Aplicar y regenerar" abajo
+            👁️ Previsualizando "${escapeHtml(quickEffects.concat(cineLooks).find(f => f.key === filter)?.label || filter)}" — Para aplicarlo definitivo toca "Aplicar y regenerar" abajo
           </div>
         ` : '<div class="mb-3"></div>'}
 
@@ -3988,8 +3988,8 @@ function renderStep4() {
 
         <!-- A) 🎨 RETOQUES RÁPIDOS — efectos de luz/contraste con preview CSS -->
         <div class="rounded-2xl p-4 mb-3" style="background: var(--bg-card); border: 1px solid var(--border-subtle);">
-          <div class="text-xs uppercase tracking-wider gold-accent font-semibold mb-1">🎨 ¿Querés retocar un poco el video?</div>
-          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Tocá un efecto y mirá el preview arriba al instante. Para guardarlo en el MP4 tocá "Aplicar y regenerar".</div>
+          <div class="text-xs uppercase tracking-wider gold-accent font-semibold mb-1">🎨 ¿Quieres retocar un poco el video?</div>
+          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Toca un efecto y mira el preview arriba al instante. Para guardarlo en el MP4 toca "Aplicar y regenerar".</div>
           <div class="grid grid-cols-2 gap-2 mb-3">${effectButtons}</div>
           ${isPreviewing ? `
             <button onclick="reprocessFromCurrent()" class="w-full px-4 py-3 rounded-xl font-bold text-sm" style="background: var(--gold); color: var(--bg-base); box-shadow: 0 4px 20px rgba(201,168,106,0.25);">
@@ -4001,7 +4001,7 @@ function renderStep4() {
         <!-- B) ↩ VOLVER A EDITAR PASOS ANTERIORES -->
         <div class="rounded-2xl p-4 mb-3" style="background: var(--bg-card); border: 1px solid var(--border-subtle);">
           <div class="text-xs uppercase tracking-wider gold-accent font-semibold mb-1">↩ ¿Algo no quedó bien?</div>
-          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Volvé a los pasos anteriores, corregí lo que necesites y regenerá el reel. Este reel queda guardado por si querés volver.</div>
+          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Vuelve a los pasos anteriores, corrige lo que necesites y regenera el reel. Este reel queda guardado por si quieres volver.</div>
           <div class="grid grid-cols-1 gap-2">
             <button onclick="goToStep(1)" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-left text-sm" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); color: var(--text-primary);">
               <span class="text-lg">1️⃣</span>
@@ -4019,7 +4019,7 @@ function renderStep4() {
               <span style="color: var(--text-muted);">›</span>
             </button>
           </div>
-          <div class="text-[10px] text-center mt-3" style="color: var(--text-muted);">Cuando termines, volvé al paso 4 y tocá "Generar mi reel"</div>
+          <div class="text-[10px] text-center mt-3" style="color: var(--text-muted);">Cuando termines, vuelve al paso 4 y toca "Generar mi reel"</div>
         </div>
 
         <!-- ACCESO SECUNDARIO MUY DISCRETO -->
@@ -4066,7 +4066,7 @@ function renderStep4() {
     <div class="fade-in max-w-md mx-auto text-center pt-8">
       <div class="text-5xl mb-4">🚀</div>
       <h1 class="text-2xl font-bold text-slate-900 mb-2">Listo para generar</h1>
-      <p class="text-slate-600 mb-5">Tocá <strong>Generar mi reel</strong> abajo. Toma 1-2 minutos.</p>
+      <p class="text-slate-600 mb-5">Toca <strong>Generar mi reel</strong> abajo. Toma 1-2 minutos.</p>
       ${state.enhance_ai ? '<div class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-sm text-purple-900 mb-3">✨ Mejora IA activada — color y nitidez pro automáticos</div>' : ''}
 
       ${qrCard}
@@ -4247,7 +4247,7 @@ async function pollJobStatus() {
           // después asumir que el job se perdió y avisar al usuario
           if (_poll404Count >= 3) {
             state.job_status = "error";
-            state.job_error = "El servidor se reinició y se perdió el reel en proceso. Recargá la página (Ctrl+Shift+R) y volvé a procesar — tenés que volver a subir los videos.";
+            state.job_error = "El servidor se reinició y se perdió el reel en proceso. Recarga la página (Ctrl+Shift+R) y vuelve a procesar — tienes que volver a subir los videos.";
             render();
             break;
           }
@@ -4270,7 +4270,7 @@ async function pollJobStatus() {
         render();
         if (j.status === "done" || j.status === "error") break;
       } catch (e) {
-        // Network blip — esperá y reintentá (no rompas el loop)
+        // Network blip — espera y reintenta (no rompas el loop)
         console.warn("Poll error, retrying:", e.message);
         await new Promise(r => setTimeout(r, 3000));
       }
@@ -4556,7 +4556,7 @@ async function copyCaptionToClipboard() {
     render();
     setTimeout(() => { state.caption_copied = false; render(); }, 2200);
   } catch (e) {
-    alert("No pude copiar — seleccioná el texto manualmente");
+    alert("No pude copiar — selecciona el texto manualmente");
   }
 }
 
@@ -4688,7 +4688,7 @@ function renderAdjustmentsModal() {
       <div class="px-5 py-4 flex items-center justify-between" style="border-bottom: 1px solid var(--border-subtle);">
         <div>
           <div class="font-bold text-base" style="color: var(--text-primary);">✏️ Aplicar ajustes</div>
-          <div class="text-xs" style="color: var(--text-muted);">Cambiá textos o efectos de imagen</div>
+          <div class="text-xs" style="color: var(--text-muted);">Cambia textos o efectos de imagen</div>
         </div>
         <button onclick="closeAdjustmentsModal()" class="text-xl" style="color: var(--text-secondary);">✕</button>
       </div>
@@ -4703,7 +4703,7 @@ function renderAdjustmentsModal() {
             <span class="text-xl">📝</span>
             <div class="flex-1">
               <div class="text-sm font-semibold" style="color: var(--text-primary);">Arreglar títulos y subtítulos por toma</div>
-              <div class="text-[11px]" style="color: var(--text-muted);">Editá el texto sobre cada clip del reel</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">Edita el texto sobre cada clip del reel</div>
             </div>
             <span style="color: var(--text-muted);">›</span>
           </button>
@@ -4718,7 +4718,7 @@ function renderAdjustmentsModal() {
           </button>
           ` : `
           <div class="p-3 rounded-xl text-xs" style="background: rgba(255,255,255,0.04); color: var(--text-muted);">
-            🎙️ Para editar la transcripción del audio, primero cargá una voz en el paso 3.
+            🎙️ Para editar la transcripción del audio, primero carga una voz en el paso 3.
           </div>
           `}
         </div>
@@ -4726,7 +4726,7 @@ function renderAdjustmentsModal() {
         <!-- SECCIÓN IMAGEN -->
         <div>
           <div class="text-[11px] uppercase tracking-wider gold-accent font-semibold mb-2">🎨 Imagen</div>
-          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Aplicá un efecto y tocá "Aplicar al reel" para ver el resultado.</div>
+          <div class="text-[11px] mb-3" style="color: var(--text-muted);">Aplica un efecto y toca "Aplicar al reel" para ver el resultado.</div>
           <div class="grid grid-cols-1 gap-2">
             <button onclick="applyImageEffect('')" class="text-left p-3 rounded-xl transition-all border ${!currentEffect ? 'border-amber-400' : 'border-slate-300'}" style="background: ${!currentEffect ? 'rgba(201,168,106,0.18)' : 'transparent'};">
               <div class="text-sm font-semibold" style="color: var(--text-primary);">🎥 Natural</div>
@@ -4737,7 +4737,7 @@ function renderAdjustmentsModal() {
           ${currentEffect ? `
           <div class="mt-3 p-3 rounded-xl text-xs flex items-center gap-2" style="background: rgba(201,168,106,0.10); color: var(--gold);">
             <span>✨</span>
-            <span>Efecto seleccionado. Tocá "Aplicar al reel" abajo para regenerar.</span>
+            <span>Efecto seleccionado. Toca "Aplicar al reel" abajo para regenerar.</span>
           </div>
           ` : ''}
         </div>
@@ -4748,7 +4748,7 @@ function renderAdjustmentsModal() {
         <button onclick="closeAdjustmentsModal(); reprocessFromCurrent();" class="w-full py-3 rounded-xl font-bold text-sm" style="background: var(--gold); color: var(--bg-base); box-shadow: 0 4px 20px rgba(201,168,106,0.25);">
           ↻ Aplicar al reel y re-generar
         </button>
-        <div class="text-[11px] text-center mt-2" style="color: var(--text-muted);">El reel anterior queda guardado por si querés volver</div>
+        <div class="text-[11px] text-center mt-2" style="color: var(--text-muted);">El reel anterior queda guardado por si quieres volver</div>
       </div>
     </div>
   `;
@@ -4777,15 +4777,15 @@ async function openSubtitleEditor() {
       r = await fetch(url, { method: "GET", cache: "no-store" });
     } catch (netErr) {
       throw new Error(
-        "No pude contactar al servidor. Verificá tu conexión y que el reel " +
+        "No pude contactar al servidor. Verifica tu conexión y que el reel " +
         "siga disponible (Render puede haber reiniciado). Si el problema sigue, " +
-        "tocá '↻ Re-generar reel con cambios' y probá de nuevo."
+        "toca '↻ Re-generar reel con cambios' y prueba de nuevo."
       );
     }
     ov.remove();
     if (!r.ok) {
       if (r.status === 404) {
-        alert("Este reel ya no está disponible en el servidor (probablemente Render reinició). Tocá '↻ Re-generar reel con cambios' para crear uno nuevo y poder editar los subtítulos.");
+        alert("Este reel ya no está disponible en el servidor (probablemente Render reinició). Toca '↻ Re-generar reel con cambios' para crear uno nuevo y poder editar los subtítulos.");
         return;
       }
       let detail = `HTTP ${r.status}`;
@@ -4796,7 +4796,7 @@ async function openSubtitleEditor() {
     const j = await r.json();
     if (!j.available || !j.segments || j.segments.length === 0) {
       alert((j.hint || "No hay subtítulos transcritos para este reel.") +
-            "\n\nAsegurate de tener voz cargada con subtítulos activados, regenerá el reel, y volvé a intentar.");
+            "\n\nAsegúrate de tener voz cargada con subtítulos activados, regenera el reel, y vuelve a intentar.");
       return;
     }
     state._sub_segments = JSON.parse(JSON.stringify(j.segments));  // copia
@@ -4834,7 +4834,7 @@ function renderSubtitleEditorModal() {
       <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <div>
           <div class="font-bold text-slate-900">✍️ Editar subtítulos</div>
-          <div class="text-xs text-slate-500">Corregí errores de transcripción</div>
+          <div class="text-xs text-slate-500">Corrige errores de transcripción</div>
         </div>
         <button onclick="document.getElementById('subEditModal').remove()" class="text-slate-400 hover:text-slate-700 text-xl">✕</button>
       </div>
@@ -5030,7 +5030,7 @@ function renderEditorClip(c, idx) {
       </div>
       <div class="mb-3"><div class="flex justify-between text-xs text-slate-400 mb-1"><span>⚡ Velocidad</span><span class="text-white font-mono"><span id="speed-lbl-${c.id}">${c.speed.toFixed(1)}</span>x</span></div><input type="range" min="0.5" max="4" step="0.25" value="${c.speed}" class="w-full" oninput="this.parentElement.querySelector('#speed-lbl-${c.id}').textContent=parseFloat(this.value).toFixed(1); editorUpdateClip('${c.id}','speed',parseFloat(this.value))"></div>
       <div class="grid grid-cols-2 gap-2">
-        <input type="text" placeholder="Escribí un título o dejalo vacío" value="${escapeAttr(c.headline)}" maxlength="40" class="px-2 py-1.5 bg-slate-900 border border-slate-700 text-white text-xs rounded" oninput="editorUpdateClip('${c.id}','headline',this.value)">
+        <input type="text" placeholder="Escribe un título o déjalo vacío" value="${escapeAttr(c.headline)}" maxlength="40" class="px-2 py-1.5 bg-slate-900 border border-slate-700 text-white text-xs rounded" oninput="editorUpdateClip('${c.id}','headline',this.value)">
         <input type="text" placeholder="Subtítulo (opcional)" value="${escapeAttr(c.subline)}" maxlength="50" class="px-2 py-1.5 bg-slate-900 border border-slate-700 text-white text-xs rounded" oninput="editorUpdateClip('${c.id}','subline',this.value)">
       </div>
     </div>`;
@@ -5051,9 +5051,9 @@ function renderManualEditor() {
         </div>
       </div>
       <div class="max-w-3xl mx-auto px-4 py-6">
-        <div class="text-xs text-slate-400 mb-4">☰ Arrastrá para reordenar · Movés los handles 🟢🔴 para recortar viendo el video</div>
+        <div class="text-xs text-slate-400 mb-4">☰ Arrastra para reordenar · Mueves los handles 🟢🔴 para recortar viendo el video</div>
         <div id="editor-clip-list">${state.editor_clips.map((c, i) => renderEditorClip(c, i)).join("")}</div>
-        ${state.editor_clips.length === 0 ? '<div class="text-center text-slate-400 py-12">No quedan clips. Cancelá para volver.</div>' : ''}
+        ${state.editor_clips.length === 0 ? '<div class="text-center text-slate-400 py-12">No quedan clips. Cancela para volver.</div>' : ''}
       </div>
     </div>`;
 }
@@ -5301,7 +5301,7 @@ window.addEventListener("beforeunload", (e) => {
   if (state.leaving_to_tasar) return; // viaje ida-vuelta al tasador: el borrador ya quedó guardado
   if (hasUnsavedWork()) {
     e.preventDefault();
-    e.returnValue = "Tenés videos cargados o configuración sin procesar. ¿Salir igual?";
+    e.returnValue = "Tienes videos cargados o configuración sin procesar. ¿Salir igual?";
     return e.returnValue;
   }
 });
@@ -5309,7 +5309,7 @@ window.addEventListener("beforeunload", (e) => {
 // En móvil, atrapar el back gesture con history.pushState
 window.addEventListener("popstate", (e) => {
   if (hasUnsavedWork()) {
-    const confirmLeave = confirm("⚠️ Tenés videos cargados. ¿Querés salir y perder todo?");
+    const confirmLeave = confirm("⚠️ Tienes videos cargados. ¿Quieres salir y perder todo?");
     if (!confirmLeave) {
       // Volver a empujar history para mantenerse en la app
       history.pushState(null, "", window.location.href);
@@ -5333,7 +5333,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setTimeout(() => {
       const banner = document.createElement("div");
       banner.style.cssText = "position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#1e293b;color:white;padding:12px 20px;border-radius:8px;z-index:200;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.2);max-width:90%;text-align:center";
-      banner.textContent = "📂 Recuperamos tus datos guardados (tenés que volver a subir los videos)";
+      banner.textContent = "📂 Recuperamos tus datos guardados (tienes que volver a subir los videos)";
       document.body.appendChild(banner);
       setTimeout(() => banner.remove(), 5000);
     }, 500);
@@ -5389,7 +5389,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <h2 style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:500; color:var(--text-primary); letter-spacing:-0.01em; margin:0; line-height:1.15;">Pongámosle precio<br><em style="color:var(--gold); font-weight:400;">y publiquemos</em></h2>
       <button onclick="closePublishModal()" style="background:transparent; border:none; color:var(--text-muted); font-size:24px; cursor:pointer; padding:0; line-height:1;">×</button>
     </div>
-    <p style="font-size:13px; color:var(--text-muted); margin:0 0 22px; line-height:1.5;">Completá la ficha y publicá en el feed de propiedades de C2C. Los compradores te van a contactar directo por WhatsApp.</p>
+    <p style="font-size:13px; color:var(--text-muted); margin:0 0 22px; line-height:1.5;">Completa la ficha y publica en el feed de propiedades de C2C. Los compradores te van a contactar directo por WhatsApp.</p>
 
     <!-- FORM -->
     <div style="display:flex; flex-direction:column; gap:14px;">
@@ -5405,7 +5405,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       <div>
         <label style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:6px; font-weight:600;">¿Cómo mostrar la ubicación en el aviso? (opcional)</label>
         <input id="pf-vanity" type="text" placeholder="Ej: Departamento frente al Club de Polo" style="width:100%; padding:12px 14px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:14px; font-family:inherit; outline:none;">
-        <div style="font-size:10.5px; color:var(--text-faint); margin-top:5px;">Si lo dejás vacío, mostramos solo la comuna. La dirección exacta no se publica.</div>
+        <div style="font-size:10.5px; color:var(--text-faint); margin-top:5px;">Si lo dejas vacío, mostramos solo la comuna. La dirección exacta no se publica.</div>
       </div>
 
       <!-- 2. TU NOMBRE + CONTACTO (método elegible) -->
@@ -5433,7 +5433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <!-- Verificación del contacto por código (teléfono vía WhatsApp/SMS, mail vía código) -->
         <div id="pf-verify-block" style="display:none; margin-top:10px; padding:12px 14px; border-radius:12px; background:rgba(201,168,106,0.05); border:1px dashed var(--gold-border);">
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <div id="pf-verify-msg" style="flex:1; min-width:180px; font-size:12px; color:var(--text-secondary); line-height:1.45;">Para publicar, verificá tu contacto con un código.</div>
+            <div id="pf-verify-msg" style="flex:1; min-width:180px; font-size:12px; color:var(--text-secondary); line-height:1.45;">Para publicar, verifica tu contacto con un código.</div>
             <button type="button" id="pf-verify-send" onclick="sendVerifyCode()" style="padding:9px 16px; border-radius:999px; font-size:12.5px; font-weight:600; border:1px solid var(--gold-border); background:transparent; color:var(--gold); cursor:pointer; white-space:nowrap;">Enviar código</button>
           </div>
           <div id="pf-verify-row2" style="display:none; gap:8px; margin-top:10px;">
@@ -5448,7 +5448,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       <!-- 3. PRECIO — con 2 opciones A/B -->
       <div id="pf-pricing-block">
-        <label style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:10px; font-weight:600;">¿Ya sabés qué precio ponerle?</label>
+        <label style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:10px; font-weight:600;">¿Ya sabes qué precio ponerle?</label>
 
         <!-- Opción A: usar tasador -->
         <a id="pf-tasar-link" href="https://tasar.c2cprops.com/?view=vendedor" rel="noopener"
@@ -5457,8 +5457,8 @@ document.addEventListener("DOMContentLoaded", async () => {
            onmouseout="this.style.background='rgba(201,168,106,0.06)'">
           <span style="font-size:22px;">✨</span>
           <div style="flex:1;">
-            <div style="color:var(--gold); font-size:13px; font-weight:600; letter-spacing:0.02em;">A · Usá nuestro tasador</div>
-            <div style="color:var(--text-secondary); font-size:11px; margin-top:2px; line-height:1.4;">Valentina te asesora GRATIS con datos reales del mercado. Volvés acá con el precio definido.</div>
+            <div style="color:var(--gold); font-size:13px; font-weight:600; letter-spacing:0.02em;">A · Usa nuestro tasador</div>
+            <div style="color:var(--text-secondary); font-size:11px; margin-top:2px; line-height:1.4;">Valentina te asesora GRATIS con datos reales del mercado. Vuelves acá con el precio definido.</div>
           </div>
           <span style="color:var(--gold); font-size:14px; align-self:center;">→</span>
         </a>
@@ -5480,14 +5480,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         <div id="pf-precio-wrap" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:rgba(201,168,106,0.04); border:1px solid var(--gold-border);">
           <label style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:6px; font-weight:600;">Precio (UF)</label>
           <input id="pf-precio" type="number" inputmode="decimal" placeholder="Ej: 8500 (opcional)" style="width:100%; padding:12px 14px; border-radius:10px; background:var(--bg-input); border:1.5px solid var(--gold-border); color:var(--text-primary); font-size:14px; font-family:inherit; outline:none;">
-          <div style="font-size:10.5px; color:var(--text-faint); margin-top:6px;">* Si preferís dejarlo vacío, <strong style="color:var(--gold);">Valentina revisará tu precio</strong> antes de publicar — sin costo.</div>
+          <div style="font-size:10.5px; color:var(--text-faint); margin-top:6px;">* Si prefieres dejarlo vacío, <strong style="color:var(--gold);">Valentina revisará tu precio</strong> antes de publicar — sin costo.</div>
         </div>
       </div>
 
       <!-- 4. DESCRIPCIÓN -->
       <div>
         <label style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--text-muted); margin-bottom:6px; font-weight:600;">Descripción</label>
-        <textarea id="pf-desc" rows="4" placeholder="Detalles de la propiedad (viene pre-llenada con el copy IA, podés editar)" style="width:100%; padding:12px 14px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:14px; font-family:inherit; outline:none; resize:vertical;"></textarea>
+        <textarea id="pf-desc" rows="4" placeholder="Detalles de la propiedad (viene pre-llenada con el copy IA, puedes editar)" style="width:100%; padding:12px 14px; border-radius:10px; background:var(--bg-input); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:14px; font-family:inherit; outline:none; resize:vertical;"></textarea>
       </div>
     </div>
 

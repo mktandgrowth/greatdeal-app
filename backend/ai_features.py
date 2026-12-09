@@ -184,13 +184,13 @@ def analyze_clip(video_path: str, work_dir: str) -> tuple[bool, dict | str]:
         return False, f"frame: {frame_b64}"
 
     system_prompt = (
-        "Sos un experto en marketing inmobiliario chileno y fotografía de propiedades. "
-        "Analizás clips de video de propiedades para sugerir títulos y detectar problemas."
+        "Eres un experto en marketing inmobiliario chileno y fotografía de propiedades. "
+        "Analizas clips de video de propiedades para sugerir títulos y detectar problemas."
     )
 
-    user_text = """Analizá este frame de un clip para un reel inmobiliario.
+    user_text = """Analiza este frame de un clip para un reel inmobiliario.
 
-Respondé SOLAMENTE con un JSON válido con estas keys exactas:
+Responde SOLAMENTE con un JSON válido con estas keys exactas:
 - "category": uno de [exterior, entrada, living, comedor, cocina, dormitorio, bano, terraza, vista, jardin, otro]
 - "suggested_title": título corto en español chileno (máx 32 caracteres) — específico y atractivo
 - "suggested_subtitle": subtítulo descriptivo (máx 48 caracteres) — destaca una feature
@@ -202,8 +202,8 @@ Ejemplos buenos de title/subtitle:
 - "Dormitorio principal" / "Walk-in closet y vista al parque"
 - "Terraza panorámica" / "120 m² con quincho y jacuzzi"
 
-NO inventes datos que no se ven (no digas m² si no podés saberlos). Sé honesto con quality_score.
-Devolvé SOLO el JSON, sin markdown ni explicaciones."""
+NO inventes datos que no se ven (no digas m² si no puedes saberlos). Sé honesto con quality_score.
+Devuelve SOLO el JSON, sin markdown ni explicaciones."""
 
     ok, result = _post_chat(
         messages=[
@@ -260,8 +260,8 @@ def generate_quality_report(clip_analyses: list[dict],
           "summary": "string corto, 1-2 oraciones",
           "missing_shots": ["fachada", "vista", ...],  # tomas que faltan
           "recommendations": [
-              "Re-grabá el clip 2 — está borroso",
-              "Agregá una toma de la fachada — aumenta clicks",
+              "Re-graba el clip 2 — está borroso",
+              "Agrega una toma de la fachada — aumenta clicks",
               ...
           ]
         }
@@ -288,11 +288,11 @@ def generate_quality_report(clip_analyses: list[dict],
         if bits: property_summary = " · ".join(bits)
 
     system_prompt = (
-        "Sos un consultor experto en contenido inmobiliario para redes sociales. "
-        "Analizás conjuntos de tomas de un reel y das feedback profesional accionable."
+        "Eres un consultor experto en contenido inmobiliario para redes sociales. "
+        "Analizas conjuntos de tomas de un reel y das feedback profesional accionable."
     )
 
-    user_prompt = f"""Analizá las siguientes tomas para un reel inmobiliario.
+    user_prompt = f"""Analiza las siguientes tomas para un reel inmobiliario.
 
 {f'**Propiedad:** {property_summary}' if property_summary else ''}
 
@@ -301,13 +301,13 @@ def generate_quality_report(clip_analyses: list[dict],
 **Detalle por clip:**
 {json.dumps(issues_per_clip, ensure_ascii=False, indent=2)}
 
-Generá un reporte de feedback constructivo en formato JSON con estas keys:
+Genera un reporte de feedback constructivo en formato JSON con estas keys:
 - "overall_score": número 1-10 evaluando el set completo de tomas
 - "summary": 1-2 oraciones de feedback general
 - "missing_shots": array de strings con tipos de tomas que faltan y serían valiosas (ej: ["fachada", "vista panorámica", "terraza"]). Para una propiedad standard de venta tipicamente conviene: exterior/fachada, living principal, cocina, dormitorio principal, baño principal, vista/terraza si aplica.
-- "recommendations": array de 2-5 strings con recomendaciones específicas y accionables. Mencioná números de clip cuando aplique (ej: "Re-grabá el clip 2: está borroso").
+- "recommendations": array de 2-5 strings con recomendaciones específicas y accionables. Menciona números de clip cuando aplique (ej: "Re-graba el clip 2: está borroso").
 
-Devolvé SOLO el JSON, sin markdown."""
+Devuelve SOLO el JSON, sin markdown."""
 
     ok, result = _post_chat(
         messages=[
