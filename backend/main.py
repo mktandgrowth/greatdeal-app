@@ -289,7 +289,7 @@ def _procesar_reel_guardado(tmp_path, size, content_type="video/mp4"):
                     os.unlink(_pth)
                 except Exception:
                     pass
-            raise HTTPException(400, f"No pude comprimir el video en el servidor (queda en {size_mb:.0f} MB y el almacenamiento acepta {SUPABASE_MAX_MB:.0f} MB). Exportalo en 720p o más corto e intentá de nuevo.")
+            raise HTTPException(400, f"No pude comprimir el video en el servidor (queda en {size_mb:.0f} MB y el almacenamiento acepta {SUPABASE_MAX_MB:.0f} MB). Expórtalo en 720p o más corto e intenta de nuevo.")
 
     _hash = uuid.uuid4().hex[:12]
     out_name = f"ready_{_hash}.mp4"
@@ -463,7 +463,7 @@ async def upload_chunk_finish(
     d = CHUNKS_DIR / upload_id
     faltan = [i for i in range(total) if not (d / f"part_{i:04d}").exists()]
     if faltan:
-        raise HTTPException(409, f"Faltan trozos: {faltan[:10]} — reintentá la subida")
+        raise HTTPException(409, f"Faltan trozos: {faltan[:10]} — reintenta la subida")
     tmp = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
     tmp.close()
     size = 0
@@ -483,7 +483,7 @@ async def upload_chunk_finish(
         raise HTTPException(400, "Archivo muy grande. Máx 300 MB.")
     if size < 50_000:
         os.unlink(tmp.name)
-        raise HTTPException(400, "El archivo llegó vacío o incompleto. Volvé a elegir el video (si está en Drive, probá bajarlo al teléfono primero).")
+        raise HTTPException(400, "El archivo llegó vacío o incompleto. Vuelve a elegir el video (si está en Drive, prueba bajarlo al teléfono primero).")
     print(f"[upload-chunk] ensamblado {upload_id}: {total} trozos, {size/1024/1024:.1f} MB", flush=True)
     return _procesar_reel_guardado(tmp.name, size, "video/mp4")
 
@@ -512,7 +512,7 @@ async def moderate_content(payload: dict = Body(...)):
         {
             "type": "text",
             "text": (
-                "Analizá estos frames de un video para un marketplace inmobiliario chileno "
+                "Analiza estos frames de un video para un marketplace inmobiliario chileno "
                 "(C2C, público general incluyendo familias). Es SEGURO publicar SOLO si:\n"
                 "- No hay desnudos ni contenido sexual\n"
                 "- No hay violencia gráfica ni armas apuntando\n"
@@ -521,7 +521,7 @@ async def moderate_content(payload: dict = Body(...)):
                 "- No hay contenido claramente ilegal\n\n"
                 "Es OK: casas, departamentos, muebles, gente vestida caminando, mascotas, "
                 "vistas, paisajes, planos arquitectónicos.\n\n"
-                "Respondé SOLO con JSON en este formato exacto:\n"
+                "Responde SOLO con JSON en este formato exacto:\n"
                 '{"safe": true} si es OK, o {"safe": false, "reason": "razón corta"} si no.'
             ),
         }
@@ -694,13 +694,13 @@ async def publish_to_marketplace(payload: dict = Body(...)):
     if _metodo_contacto == "email":
         if _email_verify_disponible():
             if not (_email_contacto and _token_valido("email:" + _email_contacto, _verify_token)):
-                raise HTTPException(403, "El mail no está verificado. Volvé al formulario, pedí el código y confirmalo antes de publicar.")
+                raise HTTPException(403, "El mail no está verificado. Vuelve al formulario, pide el código y confírmalo antes de publicar.")
             contact_verified = True
     else:
         if _twilio_cfg() is not None:
             _tel_e164 = _norm_phone_e164(contact_wa_raw)
             if not (_tel_e164 and _token_valido("phone:" + _tel_e164, _verify_token)):
-                raise HTTPException(403, "El teléfono no está verificado. Volvé al formulario, pedí el código y confirmalo antes de publicar.")
+                raise HTTPException(403, "El teléfono no está verificado. Vuelve al formulario, pide el código y confírmalo antes de publicar.")
             contact_verified = True
     owner_name = (payload.get("owner_name") or "").strip()[:80] or "Vendedor"
     owner_id_resolved = None
@@ -965,9 +965,9 @@ def _rate_limit_ok(dest: str) -> tuple[bool, str]:
     with _VERIFY_LOCK:
         sends = [t for t in _VERIFY_SENDS.get(dest, []) if now - t < 3600]
         if sends and now - sends[-1] < 60:
-            return False, "Esperá un minuto antes de pedir otro código."
+            return False, "Espera un minuto antes de pedir otro código."
         if len(sends) >= 4:
-            return False, "Demasiados intentos. Probá de nuevo en una hora."
+            return False, "Demasiados intentos. Prueba de nuevo en una hora."
         sends.append(now)
         _VERIFY_SENDS[dest] = sends
     return True, ""
@@ -980,10 +980,10 @@ def _enviar_codigo_email(email: str, codigo: str) -> tuple[bool, str]:
     html = f"""
     <html><body style="font-family: Arial, sans-serif; color:#222; background:#faf8f4; padding:24px;">
       <div style="max-width:420px; margin:0 auto; background:#fff; border-radius:14px; padding:28px; border:1px solid #eee;">
-        <h2 style="color:#A6601C; margin:0 0 6px; font-size:19px;">Verificá tu correo</h2>
-        <p style="font-size:14px; color:#555; margin:0 0 18px;">Usá este código para confirmar tu contacto en la publicación de tu propiedad:</p>
+        <h2 style="color:#A6601C; margin:0 0 6px; font-size:19px;">Verifica tu correo</h2>
+        <p style="font-size:14px; color:#555; margin:0 0 18px;">Usa este código para confirmar tu contacto en la publicación de tu propiedad:</p>
         <div style="font-size:34px; letter-spacing:10px; font-weight:700; text-align:center; padding:14px 0; background:#faf5ec; border-radius:10px; color:#222;">{codigo}</div>
-        <p style="font-size:12px; color:#999; margin:18px 0 0;">El código vence en 10 minutos. Si no fuiste vos, ignorá este mail.</p>
+        <p style="font-size:12px; color:#999; margin:18px 0 0;">El código vence en 10 minutos. Si no fuiste tú, ignora este mail.</p>
       </div>
     </body></html>"""
 
@@ -1025,7 +1025,7 @@ def _enviar_codigo_email(email: str, codigo: str) -> tuple[bool, str]:
             return True, ""
         except Exception as e:
             print(f"[verify][smtp] error: {e}", flush=True)
-            return False, "No se pudo enviar el mail. Intentá de nuevo en unos minutos."
+            return False, "No se pudo enviar el mail. Intenta de nuevo en unos minutos."
     return False, "El envío de mails no está configurado."
 
 
@@ -1099,7 +1099,7 @@ async def verify_start(payload: dict = Body(...)):
                 errores.append(f"{canal_twilio} error-red")
                 print(f"[verify][twilio][{canal_twilio}] error: {e}", flush=True)
         if not via:
-            raise HTTPException(502, f"No se pudo enviar el código al teléfono [{'; '.join(errores)}]. Revisá el número e intentá de nuevo.")
+            raise HTTPException(502, f"No se pudo enviar el código al teléfono [{'; '.join(errores)}]. Revisa el número e intenta de nuevo.")
         print(f"[verify] código enviado a {dest} vía {via}", flush=True)
         return {"ok": True, "channel": "phone", "via": via}
 
@@ -1121,10 +1121,10 @@ async def verify_check(payload: dict = Body(...)):
         with _VERIFY_LOCK:
             reg = _VERIFY_CODES.get(key)
             if not reg or _time.time() > reg["expires"]:
-                raise HTTPException(410, "El código venció o no existe. Pedí uno nuevo.")
+                raise HTTPException(410, "El código venció o no existe. Pide uno nuevo.")
             if reg["attempts"] >= 5:
                 _VERIFY_CODES.pop(key, None)
-                raise HTTPException(429, "Demasiados intentos. Pedí un código nuevo.")
+                raise HTTPException(429, "Demasiados intentos. Pide un código nuevo.")
             reg["attempts"] += 1
             ok = _hmac.compare_digest(reg["hash"], _hashlib.sha256((codigo + email).encode()).hexdigest())
             if ok:
@@ -1149,7 +1149,7 @@ async def verify_check(payload: dict = Body(...)):
         except Exception as e:
             raise HTTPException(502, f"Error consultando Twilio: {e}")
         if r.status_code == 404:
-            raise HTTPException(410, "El código venció. Pedí uno nuevo.")
+            raise HTTPException(410, "El código venció. Pide uno nuevo.")
         data = r.json() if r.ok else {}
         if data.get("status") == "approved":
             return {"ok": True, "token": _sign_verified("phone:" + dest)}
@@ -1715,7 +1715,7 @@ async def create_job(
         for i in photo_indexes:
             if photo_is_vertical(clip_paths[i]):
                 shutil.rmtree(job_upload, ignore_errors=True)
-                raise HTTPException(400, f"La foto {i + 1} está en vertical. Girá el teléfono y sacala en horizontal.")
+                raise HTTPException(400, f"La foto {i + 1} está en vertical. Gira el teléfono y sácala en horizontal.")
 
     # Save logo (optional)
     logo_path = None
@@ -2086,7 +2086,7 @@ async def get_job_subtitles(job_id: str):
     if not segs_path.exists():
         return {"segments": [], "available": False,
                 "reason": "no-segments-file",
-                "hint": "Regenerá el reel con voz para tener subs editables"}
+                "hint": "Regenera el reel con voz para tener subs editables"}
     try:
         segments = _json.loads(segs_path.read_text(encoding="utf-8"))
     except Exception as e:
@@ -2117,7 +2117,7 @@ async def reapply_job_subtitles(job_id: str, payload: dict = Body(...)):
     if not pre_subs.exists():
         raise HTTPException(
             409,
-            "El video pre-subs no está disponible (regenerá el reel primero)."
+            "El video pre-subs no está disponible (regenera el reel primero)."
         )
     if not output_path:
         raise HTTPException(500, "Falta output_path en el job")
