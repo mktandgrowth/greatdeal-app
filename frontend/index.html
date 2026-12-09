@@ -1243,7 +1243,10 @@ function stopMusicPreviewIfPlaying() {
 function goNext() {
   // Modo "hire" (contratar grabación): el flow termina en el paso 2 con el formulario enviado.
   // Nada que hacer al presionar continuar — todo se maneja dentro del renderHireForm.
-  if (state.upload_mode === "hire") {
+  // Solo aplica en el paso 2, que es donde vive ese formulario: desde el paso 1 hay que
+  // poder avanzar siempre (si no, quien elige "Contratar grabación" y vuelve atrás queda
+  // atrapado, y el modo persiste en el borrador guardado).
+  if (state.upload_mode === "hire" && state.step === 2) {
     if (!state.hire_sent) { alert("Completá el formulario de arriba y tocá 'Enviar solicitud de grabación'."); }
     return;
   }
