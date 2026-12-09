@@ -44,6 +44,31 @@ def is_image_file(path_or_name: str) -> bool:
     return Path(str(path_or_name)).suffix.lower() in IMAGE_EXTS
 
 
+def photo_is_vertical(path: str) -> bool | None:
+    """True si la foto queda más alta que ancha tal como se ve (rotación EXIF aplicada).
+
+    C2C exige fotos en horizontal para el reel desde fotos. Las cuadradas pasan.
+    Solo lee la cabecera del archivo (no decodifica la imagen), así que es barato.
+    Devuelve None si no se pudo leer: en ese caso no se bloquea acá y la
+    conversión posterior da el error detallado.
+    """
+    if not PIL_OK:
+        return None
+    try:
+        with Image.open(path) as img:
+            w, h = img.size
+            try:
+                orientation = img.getexif().get(0x0112, 1)
+            except Exception:
+                orientation = 1
+    except Exception:
+        return None
+    # Orientaciones EXIF 5-8: la foto está guardada girada 90° (típico de celular)
+    if orientation in (5, 6, 7, 8):
+        w, h = h, w
+    return h > w
+
+
 def _compose_canvas(src_path: str, out_jpg: str) -> tuple[bool, str]:
     """Arma el lienzo vertical (fondo difuminado + foto completa encima)."""
     if not PIL_OK:

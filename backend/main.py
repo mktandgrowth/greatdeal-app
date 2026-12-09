@@ -1699,7 +1699,7 @@ async def create_job(
 
     # Modo "Tengo solo fotos": validar las fotos acá (rápido). La conversión
     # foto → clip se hace en el thread del job (puede tardar ~2-4 s por foto).
-    from photos import is_image_file
+    from photos import is_image_file, photo_is_vertical
     photo_indexes = [i for i, pth in enumerate(clip_paths) if is_image_file(pth)]
     if photo_indexes:
         if len(photo_indexes) > 20:
@@ -1709,6 +1709,13 @@ async def create_job(
             if os.path.getsize(clip_paths[i]) > 15 * 1024 * 1024:
                 shutil.rmtree(job_upload, ignore_errors=True)
                 raise HTTPException(400, f"La foto {i + 1} pesa más de 15 MB.")
+        # C2C exige fotos en horizontal. El navegador ya las filtra al elegirlas;
+        # esto es el respaldo para las que el navegador no pudo leer (ej. HEIC en
+        # Chrome) y para llamadas directas a la API.
+        for i in photo_indexes:
+            if photo_is_vertical(clip_paths[i]):
+                shutil.rmtree(job_upload, ignore_errors=True)
+                raise HTTPException(400, f"La foto {i + 1} está en vertical. Girá el teléfono y sacala en horizontal.")
 
     # Save logo (optional)
     logo_path = None
