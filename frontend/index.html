@@ -3546,7 +3546,7 @@ function renderStep3() {
 
       ${renderCierreCustomization()}
 
-      <div class="text-xs text-slate-500 text-center mt-4">Cuando estés lista, continúa → "Generar mi reel"</div>
+      <div class="text-xs text-slate-500 text-center mt-4">Cuando termines, continúa → "Generar mi reel"</div>
     </div>`;
 }
 
@@ -3848,7 +3848,7 @@ function renderStep4() {
       <div class="fade-in max-w-md mx-auto text-center pt-12">
         <div class="spinner w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full mx-auto mb-6"></div>
         <h1 class="text-2xl font-bold text-slate-900 mb-2">Creando tu reel</h1>
-        <p class="text-slate-600 mb-6">Editando los videos, agregando música y armando el cierre.${state.enhance_ai ? ' Aplicando mejora IA.' : ''} Toma 1-2 minutos.</p>
+        <p class="text-slate-600 mb-6">${state.upload_mode === 'photos' ? 'Dando movimiento a tus fotos' : 'Editando los videos'}, agregando música y armando el cierre.${state.enhance_ai ? ' Aplicando mejora IA.' : ''} Toma 1-2 minutos.</p>
       </div>`;
   }
 
@@ -3883,7 +3883,7 @@ function renderStep4() {
       <div class="fade-in max-w-md mx-auto text-center pt-12">
         <div class="spinner w-12 h-12 border-4 border-slate-200 border-t-slate-900 rounded-full mx-auto mb-6"></div>
         <h1 class="text-2xl font-bold text-slate-900 mb-2">${state.is_reprocessing ? 'Re-procesando' : 'Creando tu reel'}</h1>
-        <p class="text-slate-600 mb-6">Editando los videos, agregando música y armando el cierre.${state.enhance_ai ? ' Aplicando mejora IA.' : ''} Toma 1-2 minutos.</p>
+        <p class="text-slate-600 mb-6">${state.upload_mode === 'photos' ? 'Dando movimiento a tus fotos' : 'Editando los videos'}, agregando música y armando el cierre.${state.enhance_ai ? ' Aplicando mejora IA.' : ''} Toma 1-2 minutos.</p>
         ${state.job_log.length ? `<div class="text-xs text-slate-400 italic">${escapeHtml(state.job_log[state.job_log.length - 1])}</div>` : ''}
       </div>`;
   }
